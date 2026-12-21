@@ -84,7 +84,7 @@ describe('avisos', () => {
     expect(avisoDoCompartilhamento('copiado')).toBe('Texto copiado. Baixe a imagem e mande junto no WhatsApp.');
   });
   it('a dica do "Mandar" depende do menu e do formato', () => {
-    expect(dicaDoMandar('status', false)).toBe('Copia o texto. Depois, baixe a imagem e mande as duas no WhatsApp.');
+    expect(dicaDoMandar('status', false)).toBe('Copia o texto. Depois, baixe a imagem e mande os dois no WhatsApp.');
     expect(dicaDoMandar('cartaz', false)).toBe(dicaDoMandar('conversa', false));
     expect(dicaDoMandar('status', true)).toBe('Abre o menu do celular. Escolha o WhatsApp e depois o seu status.');
     expect(dicaDoMandar('conversa', true)).toBe('Abre o menu do celular. Escolha o WhatsApp e a conversa.');

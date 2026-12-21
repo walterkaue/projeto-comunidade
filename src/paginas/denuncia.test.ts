@@ -80,6 +80,13 @@ describe('link resumido na tela', () => {
   });
 });
 
+describe('dica do campo "O que há de errado"', () => {
+  it('diz o limite uma vez só', async () => {
+    const { htmlDoFormulario } = await import('./formularioDenuncia');
+    expect(htmlDoFormulario(link).split('Até 1000 letras.').length - 1).toBe(1);
+  });
+});
+
 describe('texto com metade de emoji', () => {
   it('não quebra o link do e-mail', () => {
     const d = { ...semLink, descricao: 'Texto com emoji partido \uD83D no meio, mais texto.' };
