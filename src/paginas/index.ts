@@ -9,6 +9,7 @@ import { linkPara, type NomeDaRota } from '../comum/rotas';
 import type { Tela } from '../comum/tela';
 import { apagarDadosDoSite } from './apagar';
 import { avisar } from '../comum/aviso';
+import { avisoDeAusencia } from './ausencia';
 import { htmlDoFormulario, ligarFormulario } from './formularioDenuncia';
 import { paginaEmHtml } from './render';
 import { PAGINAS } from './textos';
@@ -46,7 +47,7 @@ export const tela: Tela = (raiz, rota) => {
   let link = '';
   if (rota.nome === 'denunciar') {
     link = lerLinkDenunciado(rota.resto, location.href);
-    meio = (rota.resto && !link ? avisoDeLinkInvalido : '') + htmlDoFormulario(link);
+    meio = avisoDeAusencia() + (rota.resto && !link ? avisoDeLinkInvalido : '') + htmlDoFormulario(link);
   }
   if (rota.nome === 'contato') meio = caixaDeContato();
   // A caixa de apagar vai depois das seções, na Privacidade.
