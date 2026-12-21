@@ -52,7 +52,7 @@ export const temMenuDeCompartilhar = (nav: { share?: unknown } = navigator): boo
 
 /** Dica embaixo de "Mandar no WhatsApp", conforme o aparelho e o formato escolhido. */
 export function dicaDoMandar(formato: Formato, temMenu: boolean): string {
-  if (!temMenu) return 'Copia o texto. Depois, baixe a imagem e mande as duas no WhatsApp.';
+  if (!temMenu) return 'Copia o texto. Depois, baixe a imagem e mande os dois no WhatsApp.';
   if (formato === 'status') return 'Abre o menu do celular. Escolha o WhatsApp e depois o seu status.';
   return 'Abre o menu do celular. Escolha o WhatsApp e a conversa.';
 }

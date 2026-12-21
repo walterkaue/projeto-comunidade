@@ -46,7 +46,7 @@ export function htmlDoFormulario(link: string): string {
         id: 'den-descricao',
         rotulo: 'O que há de errado',
         obrigatorio: true,
-        dica: `Conte em poucas frases o que fere as Regras de uso. Se for mentira comprovada, cole o link da checagem ou da decisão da Justiça. Não precisa dar seu nome. Até ${LIMITES_DA_DENUNCIA.descricao} letras.`,
+        dica: 'Conte em poucas frases o que fere as Regras de uso. Se for mentira comprovada, cole o link da checagem ou da decisão da Justiça. Não precisa dar seu nome.',
         maximo: LIMITES_DA_DENUNCIA.descricao,
         linhas: 5,
         autocomplete: 'off',
