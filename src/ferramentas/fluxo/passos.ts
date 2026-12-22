@@ -48,6 +48,9 @@ import { htmlDaMiniatura, ligarMiniatura, medirFaixasFixas } from './previa';
 import { montarPasso3 } from './passo3';
 import { barra, topoDoPasso, type PassoNumerado } from './topo';
 
+/** Só evento e reunião viram link público, que não aceita contato (validar.ts). Dizer antes evita uma recusa por vez. */
+const DICA_SEM_CONTATO = 'Sem telefone, @, link nem Pix.';
+
 /** Mostra os erros do passo (do último ao primeiro, para o foco ficar no primeiro). Devolve se havia erro. */
 function mostrarErros(form: HTMLFormElement, campos: readonly string[], erros: ErrosDoFluxo): boolean {
   limparTodosOsErros(form);
@@ -55,6 +58,8 @@ function mostrarErros(form: HTMLFormElement, campos: readonly string[], erros: E
   if (!com.length) return false;
   for (const c of [...com].reverse()) mostrarErro(form, `fluxo-${c}`, erros[c as keyof ErrosDoFluxo]!);
   avisar(avisoDeErros(com.length));
+  // O foco mostra o campo, mas a mensagem fica embaixo dele e podia parar atrás da barra "Continuar".
+  form.querySelector(`[id="fluxo-${com[0]}-erro"]`)?.scrollIntoView({ block: 'nearest' });
   return true;
 }
 
@@ -77,7 +82,7 @@ function camposDoPasso1Html(d: DadosDoFluxo): string {
       ${campoAreaDeTexto({ id: 'fluxo-pauta', rotulo: 'Pauta (os assuntos da reunião)', dica: DICA_DA_PAUTA, valor: d.pauta, exemplo: d.exemplo.pauta, linhas: 5, obrigatorio: true, semCorretor })}
       <p class="campo-dica fluxo-pauta-letras" id="fluxo-pauta-letras">${esc(avisoDasLetrasDaPauta(d.pauta))}</p>
       <p class="fluxo-so-leitor" id="fluxo-pauta-fala" role="status" aria-live="polite"></p>`
-          : campoAreaDeTexto({ id: 'fluxo-texto', rotulo: 'Texto curto', dica: m.dicaTexto, valor: d.texto, exemplo: d.exemplo.texto, maximo: LIMITES.texto, linhas: 3 })
+          : campoAreaDeTexto({ id: 'fluxo-texto', rotulo: 'Texto curto', dica: temAgenda(d.tipo) ? `${m.dicaTexto} ${DICA_SEM_CONTATO}` : m.dicaTexto, valor: d.texto, exemplo: d.exemplo.texto, maximo: LIMITES.texto, linhas: 3 })
       }`;
 }
 
