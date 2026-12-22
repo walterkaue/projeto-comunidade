@@ -1,9 +1,9 @@
-import { EMAIL_CONTATO, NOME, RESPONSAVEL } from '../../comum/marca';
+import { EMAIL_CONTATO, NOME, NOME_ANTERIOR, RESPONSAVEL } from '../../comum/marca';
 import type { Pagina } from './tipos';
 
 export const sobre: Pagina = {
   titulo: 'Sobre',
-  resumo: `O ${NOME} é um conjunto de ferramentas gratuitas para organizar a vida em comunidade.`,
+  resumo: `A ${NOME} é um conjunto de ferramentas gratuitas para organizar a vida em comunidade.`,
   juridico: false,
   secoes: [
     {
@@ -39,8 +39,9 @@ export const sobre: Pagina = {
     {
       titulo: 'Quem mantém',
       blocos: [
-        `O ${NOME} é mantido de forma voluntária por ${RESPONSAVEL}, pessoa física, enquanto não existe uma associação sem fins lucrativos para isso. Contato: ${EMAIL_CONTATO}.`,
+        `A ${NOME} é mantida de forma voluntária por ${RESPONSAVEL}, pessoa física, enquanto não existe uma associação sem fins lucrativos para isso. Contato: ${EMAIL_CONTATO}.`,
         'O projeto não tem fins lucrativos. No futuro, deve ser sustentado por doações.',
+        `Até dezembro de 2026, o site se chamava ${NOME_ANTERIOR}. O endereço e o e-mail ainda levam esse nome.`,
       ],
     },
     {

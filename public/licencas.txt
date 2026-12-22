@@ -1,4 +1,4 @@
-Licenças de terceiros usadas no site do Projeto Comunidade
+Licenças de terceiros usadas no site da Roda de Gente
 ==========================================================
 
 1. Fonte Atkinson Hyperlegible (arquivos atkinson-400 e atkinson-700, recortados para o português)

@@ -1,10 +1,14 @@
-// Marca do projeto num lugar só. O nome é provisório: trocar aqui troca em toda a interface.
-// (index.html, manifest e ícones têm o nome escrito à mão: ao trocar, procure "Projeto Comunidade" no repositório.)
+// Marca do projeto num lugar só: trocar aqui troca em toda a interface.
+// (index.html, manifest, offline.html e a imagem de prévia têm o nome escrito à mão: ao trocar, procure o nome no repositório.)
 
-export const NOME = 'Projeto Comunidade';
+/** Decisão do Kauê em 21/12/2026. É feminino: "a Roda de Gente", "da Roda de Gente". */
+export const NOME = 'Roda de Gente';
 
 /** Nome curto, para a tela inicial do celular. */
-export const NOME_CURTO = 'Comunidade';
+export const NOME_CURTO = 'Roda de Gente';
+
+/** Nome até dezembro de 2026. Ainda aparece no endereço e no e-mail, e continua barrado no texto dos eventos. */
+export const NOME_ANTERIOR = 'Projeto Comunidade';
 
 /**
  * Quem mantém o projeto e responde pelos dados (controlador, LGPD) enquanto não existir a associação.

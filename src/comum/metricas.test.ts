@@ -7,7 +7,7 @@ describe('contagem de visitas', () => {
     expect(u.origin).toBe('https://projetocomunidade.goatcounter.com');
     expect(u.pathname).toBe('/count');
     expect(u.searchParams.get('p')).toBe('/evento');
-    expect(u.searchParams.get('t')).toBe('Projeto Comunidade');
+    expect(u.searchParams.get('t')).toBe('Roda de Gente');
     expect([...u.searchParams.keys()].sort()).toEqual(['p', 'rnd', 't']);
     expect(u.href).not.toContain('1rWy');
   });

@@ -1,4 +1,4 @@
-# Projeto Comunidade — instruções para o Claude Code
+# Roda de Gente (antes, Projeto Comunidade) — instruções para o Claude Code
 
 Leia `docs/produto.md` antes de qualquer tarefa. Ele é a fonte da verdade sobre produto, tom e escopo. Exceção: quem recebe uma parte já planejada, com brief, lê só o que o brief cita.
 Para saber onde o projeto está e o que vem a seguir, leia `docs/proximos-passos.md`.

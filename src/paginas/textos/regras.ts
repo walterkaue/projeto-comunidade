@@ -4,7 +4,7 @@ import type { Pagina } from './tipos';
 
 export const regras: Pagina = {
   titulo: 'Regras de uso',
-  resumo: `As mesmas regras valem para todas as pessoas e organizações que usam o ${NOME}.`,
+  resumo: `As mesmas regras valem para todas as pessoas e organizações que usam a ${NOME}.`,
   juridico: true,
   secoes: [
     {
@@ -28,7 +28,7 @@ export const regras: Pagina = {
       titulo: 'O que é mentira comprovada',
       blocos: [
         'Só conta como comprovada quando há decisão judicial, ou checagem publicada por uma iniciativa de checagem independente (de preferência mais de uma, de linhas editoriais diferentes).',
-        `Nunca é só a avaliação do ${NOME}.`,
+        `Nunca é só a avaliação da ${NOME}.`,
       ],
     },
     {

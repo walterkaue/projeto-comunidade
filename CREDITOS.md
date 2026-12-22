@@ -4,7 +4,7 @@
 
 ## Feito para o projeto
 
-Licença do código: MIT (`LICENSE`). Modelos e textos: CC BY 4.0 (`LICENSE-CONTEUDO.md`). O nome e o logo "Projeto Comunidade" não entram na licença CC BY.
+Licença do código: MIT (`LICENSE`). Modelos e textos: CC BY 4.0 (`LICENSE-CONTEUDO.md`). O nome e o logo "Roda de Gente" não entram na licença CC BY.
 
 - Ícone e favicon (fundo grafite e três círculos brancos): `public/favicon.svg`. Os PNGs do app e a imagem de prévia (`public/og.png`) são gerados dele por `scripts/gerar-icones.mjs`.
 - Modelos de card, paletas de cores, textos de exemplo e modelos de ata e convocação: `src/ferramentas/`.

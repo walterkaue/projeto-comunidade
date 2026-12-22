@@ -40,7 +40,7 @@ export function htmlDaFolha(href: string, destino?: string): string {
   if (nome) abrir = `${esc(nome)}${dominioHtml ? ` (${dominioHtml})` : ''}`;
   else abrir = dominioHtml || 'outro site';
   return `<div class="folha-caixa">
-    <p id="folha-texto">Você vai sair do ${esc(NOME)} e abrir ${abrir}.</p>
+    <p id="folha-texto">Você vai sair da ${esc(NOME)} e abrir ${abrir}.</p>
     <a class="botao" data-sem-aviso href="${esc(href)}" target="_blank" rel="noopener noreferrer">Ir para o site</a>
     <button class="botao botao-sec" type="button" data-ficar>Ficar aqui</button>
   </div>`;

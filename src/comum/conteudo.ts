@@ -3,7 +3,7 @@
 // e não pode se passar pela plataforma. A lista é de propósito rígida: quando erra, erra para o lado de
 // recusar, e a mensagem diz o que mudar. Usada por src/ferramentas/evento/validar.ts e por entreTelas.ts.
 
-import { NOME, NOME_CURTO } from './marca';
+import { NOME, NOME_ANTERIOR, NOME_CURTO } from './marca';
 
 // ---------- limpeza ----------
 
@@ -124,32 +124,34 @@ const ANTES = String.raw`(?<![\p{L}\p{N}])`;
 const DEPOIS = String.raw`(?![\p{L}\p{N}])`;
 // Entre as palavras do nome: nada, espaço, ponto, hífen ou outro sinal ("Projeto-Comunidade", "P.Comunidade").
 const JUNTA = String.raw`[^\p{L}\p{N}]*`;
-// O nome é nosso (marca.ts): basta tirar acento e pôr em minúsculas, como paraConferir faz.
+// Os nomes são nossos (marca.ts): basta tirar acento e pôr em minúsculas, como paraConferir faz.
 const palavrasDoNome = (s: string): string[] =>
   s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(escapar);
-const NOME_P = palavrasDoNome(NOME);
+// O nome antigo continua valendo: está no endereço e no e-mail do site.
+const NOMES_P = [...new Set([NOME, NOME_ANTERIOR])].map(palavrasDoNome).filter((p) => p.length > 0);
+const ANTIGO_P = palavrasDoNome(NOME_ANTERIOR);
 const CURTO_P = palavrasDoNome(NOME_CURTO);
 // O nome inteiro, com qualquer sinal ou nada entre as palavras ("Projeto-Comunidade", "ProjetoComunidade"). B-07.
 // A primeira palavra também vale abreviada com 4 letras ou mais ("Proj. Comunidade").
 const abreviada = (p: string): string =>
   p.length > 4 ? `(?:${p}|${Array.from({ length: p.length - 4 }, (_, i) => p.slice(0, 4 + i)).join('|')}\\.?)` : p;
-const NOME_RE = NOME_P.map((p, i) => (i === 0 && NOME_P.length > 1 ? abreviada(p) : p)).join(JUNTA);
+const NOME_RE = `(?:${NOMES_P.map((nome) => nome.map((p, i) => (i === 0 && nome.length > 1 ? abreviada(p) : p)).join(JUNTA)).join('|')})`;
 const CURTO_RE = CURTO_P.join(JUNTA);
-// O nome com a primeira palavra só na inicial MAIÚSCULA, seguida de ponto, espaço, hífen ou nada ("P.Comunidade",
+// O nome antigo com a primeira palavra só na inicial MAIÚSCULA, seguida de ponto, espaço, hífen ou nada ("P.Comunidade",
 // "P Comunidade"). Conferido no texto com as maiúsculas, para "p/ comunidade" e "p. comunidade" ("para") passarem.
 const semCaixa = (p: string): string => p.replace(/\p{Ll}/gu, (c) => `[${c}${c.toUpperCase()}]`);
 const NOME_COM_INICIAL =
-  NOME_P.length > 1
+  ANTIGO_P.length > 1
     ? new RegExp(
-        `(?<![\\p{L}\\p{N}])${NOME_P[0]!.charAt(0).toUpperCase()}(?:\\.\\s*|\\s+|[-_])?${NOME_P.slice(1).map(semCaixa).join(JUNTA)}(?![\\p{L}\\p{N}])`,
+        `(?<![\\p{L}\\p{N}])${ANTIGO_P[0]!.charAt(0).toUpperCase()}(?:\\.\\s*|\\s+|[-_])?${ANTIGO_P.slice(1).map(semCaixa).join(JUNTA)}(?![\\p{L}\\p{N}])`,
         'u',
       )
     : null;
 // O mesmo sem ponto, em qualquer caixa, conferido no texto já sem disfarce ("p comunidade", "🅿 Comunidade",
 // "Р Comunidade" com Р cirílico, "p-comunidade"). Com "/" ou "." depois da letra, é "para" e passa.
 const NOME_COM_INICIAL_SEM_PONTO =
-  NOME_P.length > 1
-    ? new RegExp(`(?<![\\p{L}\\p{N}])${NOME_P[0]!.charAt(0)}(?:[^\\S\\n]+|[-_]+)?${NOME_P.slice(1).join(JUNTA)}(?![\\p{L}\\p{N}])`, 'u')
+  ANTIGO_P.length > 1
+    ? new RegExp(`(?<![\\p{L}\\p{N}])${ANTIGO_P[0]!.charAt(0)}(?:[^\\S\\n]+|[-_]+)?${ANTIGO_P.slice(1).join(JUNTA)}(?![\\p{L}\\p{N}])`, 'u')
     : null;
 // Texto sem disfarce mas com as maiúsculas: letras de enfeite viram maiúsculas, "Р" e "Ρ" (cirílico e grego)
 // viram "P", outras letras parecidas viram latinas e os acentos saem. Só para NOME_COM_INICIAL.
@@ -169,10 +171,10 @@ function comCaixa(texto: string): string {
     .replace(/\p{M}/gu, '');
 }
 // "Este site" depois de "do/da": o nome curto, o nome inteiro, palavras que falam do próprio site ou da página
-// do evento ("site da plataforma", "site do evento", "site da moderação") ou a primeira palavra do nome sem
+// do evento ("site da plataforma", "site do evento", "site da moderação") ou "projeto" (é como o site se chama nos textos) sem
 // "de/da/do" depois ("pelo site do projeto", "do projeto hoje"). "Projeto da horta" e "escola" são de outro dono.
 const PALAVRAS_DESTE_SITE = '(?:site|plataforma|sistema|moderacao|moderadores?|equipe|evento|pagina|link|convite)';
-const ESTE_SITE = `(?:${CURTO_RE}${DEPOIS}|${NOME_RE}${DEPOIS}|${PALAVRAS_DESTE_SITE}s?${DEPOIS}|${NOME_P[0] ?? CURTO_RE}${DEPOIS}(?!\\s+d[aeo]s?\\s+\\p{L}))`;
+const ESTE_SITE = `(?:${CURTO_RE}${DEPOIS}|${NOME_RE}${DEPOIS}|${PALAVRAS_DESTE_SITE}s?${DEPOIS}|projeto${DEPOIS}(?!\\s+d[aeo]s?\\s+\\p{L}))`;
 // "Site da escola", "plataforma da prefeitura": site de outro dono não conta (B-10).
 const DE_OUTRO = String.raw`(?!\s+d[aeo]s?\s+(?!${ESTE_SITE})\p{L})`;
 const VERIFICOU = '(?:conferid|checad|aprovad|verificad|validad|certificad|homologad|autorizad|confirmad|garantid|removid)[oa]s?';
@@ -183,8 +185,8 @@ const PLATAFORMA = [
   // plataforma ou o sistema conferiu conta com qualquer dono ("verificado pelo site da casa" é imitar o site).
   // Só "oficial do projeto da horta" fala de outro dono (B-10).
   new RegExp(`${ANTES}(?:oficia(?:l|is)|verificad[oa]s?)\\s+(?:d[oa]|pel[oa])\\s+(?:site|plataforma|sistema)${DEPOIS}`, 'u'),
-  new RegExp(`${ANTES}verificad[oa]s?\\s+(?:d[oa]|pel[oa])\\s+${NOME_P[0] ?? 'projeto'}${DEPOIS}`, 'u'),
-  new RegExp(`${ANTES}oficia(?:l|is)\\s+(?:d[oa]|pel[oa])\\s+${NOME_P[0] ?? 'projeto'}${DEPOIS}${DE_OUTRO}`, 'u'),
+  new RegExp(`${ANTES}verificad[oa]s?\\s+(?:d[oa]|pel[oa])\\s+projeto${DEPOIS}`, 'u'),
+  new RegExp(`${ANTES}oficia(?:l|is)\\s+(?:d[oa]|pel[oa])\\s+projeto${DEPOIS}${DE_OUTRO}`, 'u'),
   new RegExp(`${ANTES}(?:conteudo|evento|link|pagina|anuncio)s?\\s+(?:oficia(?:l|is)|verificad[oa]s?)${DEPOIS}`, 'u'),
   new RegExp(`${ANTES}(?:conferid|aprovad|validad|certificad|homologad|autorizad)[oa]s?\\s+(?:pel[oa]|por)\\s+(?:site|plataforma|projeto|sistema|ferramenta)`, 'u'),
   // "Pelo site" neutro: "Inscrições pelo site da escola" fala de outro dono e passa (B-10).

@@ -43,7 +43,7 @@ describe('página do evento: marcação', () => {
   it('o texto da faixa é o de hoje e a última frase está em negrito', () => {
     const p = /<p id="ev-faixa">(.*?)<\/p>/.exec(html)?.[1] ?? '';
     expect(texto(p)).toBe(
-      `Conteúdo criado por quem enviou este link. O ${NOME} não confere nem guarda este conteúdo. Nunca faça pagamento nem mande documentos pedidos por um evento.`,
+      `Conteúdo criado por quem enviou este link. A ${NOME} não confere nem guarda este conteúdo. Nunca faça pagamento nem mande documentos pedidos por um evento.`,
     );
     expect(p).toContain(`<strong>${FAIXA_FORTE}</strong>`);
     expect(p.endsWith('</strong>')).toBe(true);
@@ -97,7 +97,7 @@ describe('página do evento: marcação', () => {
     expect(agenda).toContain('data-ics>Baixar arquivo para a agenda');
     expect(compartilhar).toContain('data-compartilhar>Copiar o link');
     expect(mais).toMatch(/<a class="botao" href="[^"]*" data-fazer-card>Fazer a imagem deste evento<\/a>/);
-    for (const rotulo of ['Abrir no Google Agenda', 'QR do link', 'Criar outro evento a partir deste', 'Denunciar este evento', `Conhecer o ${NOME}`]) {
+    for (const rotulo of ['Abrir no Google Agenda', 'QR do link', 'Criar outro evento a partir deste', 'Denunciar este evento', `Conhecer a ${NOME}`]) {
       expect(html).toMatch(new RegExp(`botao-ter"[^>]*><svg[^>]*aria-hidden="true"[^>]*>.*?</svg>${rotulo}</`));
     }
   });

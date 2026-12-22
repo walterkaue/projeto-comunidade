@@ -163,7 +163,7 @@ export function gerarIcs(e: Evento, agora: Date = new Date()): string {
   const linhas = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Projeto Comunidade//Evento em um link//pt-BR',
+    'PRODID:-//Roda de Gente//Evento em um link//pt-BR',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',

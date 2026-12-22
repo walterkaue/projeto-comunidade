@@ -25,7 +25,7 @@ const FAIXA_DE_CORES = '<div class="faixa-cores" aria-hidden="true"></div>';
 
 /** A faixa de aviso da página (texto de hoje, sem mudar uma palavra). A última frase vai em negrito. */
 export const faixaInicio = (nome: string): string =>
-  `Conteúdo criado por quem enviou este link. O ${nome} não confere nem guarda este conteúdo. `;
+  `Conteúdo criado por quem enviou este link. A ${nome} não confere nem guarda este conteúdo. `;
 export const FAIXA_FORTE = 'Nunca faça pagamento nem mande documentos pedidos por um evento.';
 
 /** O fim de "quandoNaPagina": fica fora do negrito. */
@@ -127,7 +127,7 @@ export function htmlDaPagina(e: Evento, dados: string, linkDaDenuncia: string, r
       <a class="botao" href="${esc(ENDERECO_DO_CARDS)}" data-fazer-card>Fazer a imagem deste evento</a>
       <a class="botao botao-ter" href="${esc(linkPara('evento', `editar/${dados}`))}">${icone('lapis', { tamanho: 22 })}Criar outro evento a partir deste</a>
       <a class="botao botao-ter" href="${denuncia}">${icone('denunciar', { tamanho: 22 })}Denunciar este evento</a>
-      <a class="botao botao-ter" href="${esc(linkPara('inicio'))}">${icone('direita', { tamanho: 22 })}Conhecer o ${esc(NOME)}</a>
+      <a class="botao botao-ter" href="${esc(linkPara('inicio'))}">${icone('direita', { tamanho: 22 })}Conhecer a ${esc(NOME)}</a>
     </section>
   </main>`;
 }

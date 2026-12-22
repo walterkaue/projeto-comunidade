@@ -1,8 +1,8 @@
-# Projeto Comunidade
+# Roda de Gente
 
 Plataforma gratuita e apartidária para organizações comunitárias, sociais e partidárias. Ferramentas simples, sem login e sem banco: tudo é gerado no seu aparelho e nada sai dele.
 
-Nome provisório. Endereço publicado: https://walterkaue.github.io/projeto-comunidade/
+Até dezembro de 2026, chamava-se Projeto Comunidade. Endereço publicado: https://walterkaue.github.io/projeto-comunidade/
 
 ## O que tem
 
@@ -37,4 +37,4 @@ Cada push na `main` testa, gera e publica no GitHub Pages (`.github/workflows/de
 ## Licença
 
 - Código: MIT (`LICENSE`).
-- Modelos, textos e imagens de exemplo: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), com atribuição sugerida "Projeto Comunidade" (`LICENSE-CONTEUDO.md`).
+- Modelos, textos e imagens de exemplo: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), com atribuição sugerida "Roda de Gente" (`LICENSE-CONTEUDO.md`).

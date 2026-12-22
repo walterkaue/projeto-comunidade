@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { citaOrgaoPublico, limparTexto, MENSAGEM_DO_MOTIVO, mensagemDaRecusa, motivoDeRecusa, paraConferir } from './conteudo';
-import { NOME, NOME_CURTO } from './marca';
+import { NOME, NOME_ANTERIOR, NOME_CURTO } from './marca';
 
 describe('citaOrgaoPublico', () => {
   const citam = [
@@ -86,14 +86,31 @@ describe('pagamento sem a palavra PIX', () => {
 });
 
 describe('evento se passando pela plataforma', () => {
-  for (const t of [NOME, NOME.toUpperCase(), 'Aviso do Projeto  Comunidade', NOME_CURTO, 'comunidade!', 'Evento oficial', 'Evento VERIFICADO', 'Oficial do site', 'conteúdo verificado', 'Conferido pelo site', 'aprovada pela plataforma', 'Ok pela plataforma']) {
+  for (const t of [NOME, NOME.toUpperCase(), 'Aviso do Projeto  Comunidade', NOME_CURTO, NOME_ANTERIOR, 'roda-de-gente!', 'Evento oficial', 'Evento VERIFICADO', 'Oficial do site', 'conteúdo verificado', 'Conferido pelo site', 'aprovada pela plataforma', 'Ok pela plataforma']) {
     it(`recusa: ${t}`, () => expect(motivoDeRecusa(t)).toBe('plataforma'));
   }
   it('sem acento e com acento valem igual', () => {
     expect(motivoDeRecusa('Evento oficiál do site')).toBe('plataforma');
   });
-  it('o nome curto dentro de frase comum passa', () => {
-    expect(motivoDeRecusa('Festa da Comunidade do Bairro Novo')).toBeNull();
+  it('palavras do nome em frase comum passam', () => {
+    // "Roda" é palavra de muita organização: roda de conversa, de samba, de capoeira.
+    for (const t of [
+      'Festa da Comunidade do Bairro Novo',
+      'Roda de conversa na praça',
+      'Roda de samba e feijoada',
+      'Roda de capoeira aberta',
+      'Calendário oficial da roda de capoeira',
+      'Inscrições pelo site da roda de leitura',
+      'Muita gente na roda',
+      'Comunidade!',
+    ]) {
+      expect(motivoDeRecusa(t), t).toBeNull();
+    }
+  });
+  it('o nome novo e o antigo, com disfarce, são recusados', () => {
+    for (const t of ['RodaDeGente', 'Oficial da Roda de Gente', 'Projeto-Comunidade', 'P. Comunidade']) {
+      expect(motivoDeRecusa(t), t).toBe('plataforma');
+    }
   });
 });
 

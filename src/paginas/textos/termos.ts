@@ -3,7 +3,7 @@ import type { Pagina } from './tipos';
 
 export const termos: Pagina = {
   titulo: 'Termos de uso',
-  resumo: `Combinados simples para usar o ${NOME}.`,
+  resumo: `Combinados simples para usar a ${NOME}.`,
   juridico: true,
   secoes: [
     {
@@ -21,7 +21,7 @@ export const termos: Pagina = {
     },
     {
       titulo: 'Quem responde pelo site',
-      blocos: [`O ${NOME} é mantido por ${RESPONSAVEL}. Contato: ${EMAIL_CONTATO}.`],
+      blocos: [`A ${NOME} é mantida por ${RESPONSAVEL}. Contato: ${EMAIL_CONTATO}.`],
     },
     {
       titulo: 'O que oferecemos',

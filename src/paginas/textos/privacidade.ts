@@ -96,7 +96,7 @@ export const privacidade: Pagina = {
       blocos: [
         'Pela lei (LGPD), você pode saber que dados temos sobre você, corrigir, pedir que apaguemos e se opor a um uso.',
         `Como quase nada fica conosco, os dados que podemos ter são os do seu e-mail. Para pedir, escreva para ${EMAIL_CONTATO}.`,
-        `Quem é responsável pelo ${NOME} e pelos seus dados: ${RESPONSAVEL}, pessoa física que mantém o projeto, enquanto não existe uma associação sem fins lucrativos para isso. Contato: ${EMAIL_CONTATO}.`,
+        `Quem é responsável pela ${NOME} e pelos seus dados: ${RESPONSAVEL}, pessoa física que mantém o projeto, enquanto não existe uma associação sem fins lucrativos para isso. Contato: ${EMAIL_CONTATO}.`,
         `Somos agente de tratamento de pequeno porte e, por isso, não temos encarregado (Resolução CD/ANPD 2/2022). O canal para exercer seus direitos é ${EMAIL_CONTATO}.`,
         'Você também pode reclamar à ANPD (Autoridade Nacional de Proteção de Dados).',
       ],

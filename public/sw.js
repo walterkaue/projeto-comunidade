@@ -1,4 +1,4 @@
-// Service worker do Projeto Comunidade (PWA). Sem push, sem notificação.
+// Service worker da Roda de Gente (PWA). Sem push, sem notificação.
 // Regra: a página sempre vem da rede quando há conexão (deploy novo aparece na hora); o cache só
 // acelera o que nunca muda (arquivos com hash do build) e segura o site se a conexão cair.
 // Nada de outro domínio passa por aqui, e este arquivo só chama fetch para o próprio site.

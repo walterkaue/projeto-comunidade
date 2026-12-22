@@ -24,7 +24,7 @@ describe('aviso de saída', () => {
 describe('htmlDaFolha', () => {
   it('traz o texto, o domínio em negrito e os dois botões', () => {
     const h = htmlDaFolha('https://www.exemplo.org/x');
-    expect(h).toContain('Você vai sair do Projeto Comunidade e abrir <strong>exemplo.<wbr>org</strong>.');
+    expect(h).toContain('Você vai sair da Roda de Gente e abrir <strong>exemplo.<wbr>org</strong>.');
     expect(h).toContain('target="_blank" rel="noopener noreferrer"');
     expect(h).toContain('Ir para o site');
     expect(h).toContain('Ficar aqui');

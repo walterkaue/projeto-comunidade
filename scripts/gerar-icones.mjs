@@ -59,7 +59,7 @@ h1{margin:0;font-size:96px;line-height:1.05;font-weight:700}
 p{margin:20px 0 0;font-size:38px;line-height:1.25;font-weight:400}
 </style></head><body><div class="c">
 <img class="i" src="data:image/svg+xml;base64,${Buffer.from(svg({ cantos: true, escala: 1 })).toString('base64')}">
-<div><h1>Projeto Comunidade</h1><p>Ferramentas gratuitas para a comunidade</p></div>
+<div><h1>Roda de Gente</h1><p>Ferramentas gratuitas para a comunidade</p></div>
 </div></body></html>`;
 
 function capturar(htmlTexto, nomeHtml, saida, largura, altura, extra = []) {
